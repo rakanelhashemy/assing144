@@ -1,0 +1,23 @@
+.aaa{
+opacity: 0;
+background-color: rgba(255, 255, 255, 0.2);
+padding :5px;
+border-radius: 50%;
+}
+.aaa i{
+    font-size: 14px;
+}
+.clasi-card:hover .aaa{
+opacity: 1;
+
+}
+
+.clasi-card:hover   {
+background-color: #FC6A00;
+}
+.tototo{
+    height: 240px;
+}
+.adasa-card{
+    height: 100%;
+}

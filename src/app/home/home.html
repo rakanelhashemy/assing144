@@ -1,0 +1,549 @@
+<section class="home-hero-section position-relative">   
+  <div class="container d-flex align-items-center flex-column overflow-hidden">
+    <div class="position-absolute"></div>
+
+    <div class="position-relative text-center">
+      <div class="py-2 px-3 section-label text-white rounded-pill">
+        <span>مرحباً بك في </span><span>عدسة</span>
+      </div>
+
+      <h1 class="text-white mb-4">
+        اكتشف <span class="gradient-text">فن</span><br />
+        التصوير الفوتوغرافي
+      </h1>
+
+      <p class="text-neutral-400 fs-4 mb-5">
+        انغمس في أسرار المحترفين ونصائح عملية لتطوير مهاراتك في التصوير.
+      </p>
+
+      <div class="d-flex gap-3 justify-content-center mb-5">
+        <a
+          class="text-decoration-none explore-articles d-flex gap-2 align-items-center rounded-pill"
+          routerLink="/blog"
+        >
+          <span>استكشف المقالات</span>
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <a
+          class="text-decoration-none know-more rounded-pill d-flex align-items-center gap-2"
+          routerLink="/about"
+        >
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span>اعرف المزيد</span>
+        </a>
+      </div>
+
+      <div class="row">
+        <div class="col-3">
+          <div class="glass-card">
+            <i class="fa-solid fa-newspaper fs-4 mb-1"></i>
+            <p class="m-0 fw-bold gradient-text">+50</p>
+            <p class="m-0 text-neutral-500">مقالة</p>
+          </div>
+        </div>
+
+        <div class="col-3">
+          <div class="glass-card">
+            <i class="fa-solid fa-users fs-4 mb-1"></i>
+            <p class="m-0 fw-bold gradient-text">+10 ألف</p>
+            <p class="m-0 text-neutral-500">قارئ</p>
+          </div>
+        </div>
+
+        <div class="col-3">
+          <div class="glass-card">
+            <i class="fa-solid fa-folder-open fs-4 mb-1"></i>
+            <p class="m-0 fw-bold gradient-text">4</p>
+            <p class="m-0 text-neutral-500">تصنيفات</p>
+          </div>
+        </div>
+
+        <div class="col-3">
+          <div class="glass-card">
+            <i class="fa-solid fa-pen-nib fs-4 mb-1"></i>
+            <p class="m-0 fw-bold gradient-text">6</p>
+            <p class="m-0 text-neutral-500">كاتب</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<section class="home-distinctive-section">
+  <div class="container">
+
+    <div class="d-flex justify-content-between align-items-end mb-5">
+      <div>
+        <div class="py-2 px-3 distinctive text-white rounded-pill mb-3">
+          <span>مميز</span>
+        </div>
+        <h2 class="text-white">مقالات مختارة</h2>
+        <p class="mt-3 mb-0 text-neutral-400 fs-5">
+          محتوى منتقى لبدء رحلة تعلمك
+        </p>
+      </div>
+
+      <a
+        routerLink="/blog"
+        class="text-decoration-none text-white view-all fw-medium d-flex gap-2 justify-content-center align-items-center"
+      >
+        عرض الكل
+        <i class="fa-solid fa-angle-left"></i>
+      </a>
+    </div>
+
+    <div>
+
+      @for (post of postss; track post.id) {
+
+        @if(post.featured ==true)
+       { 
+        <article class="overflow-hidden">
+
+          <a
+            class="text-decoration-none"
+          routerLink="/blog"
+          >
+
+            <div class="row">
+
+              <div class="col-lg-6 p-0">
+                <div class="position-relative w-100 h-100">
+                  <div class="position-absolute distinctive-span rounded-pill ">
+                    <span class="text-white fw-semibold d-flex gap-1 justify-content-center align-items-center">
+                      <i class="fa-solid fa-star"></i> مميز
+                    </span>
+                  </div>
+
+                  <img
+                    class=" w-100 h-100 object-fit-cover"
+                    [src]="post.image"
+                    [alt]="post.title"
+                  />
+                </div>
+              </div>
+
+              <div class="col-lg-6 p-0">
+                <div class="adasa-card">
+
+                  <div class="d-flex gap-3 mb-3">
+                    <span class="badge fw-semibold rounded-pill">
+                      {{ post.category }}
+                    </span>
+
+                    <span class="d-flex gap-1 justify-content-center align-items-center text-neutral-500">
+                      <i class="fa-regular fa-clock"></i>
+                      {{ post.readTime }}
+                    </span>
+                  </div>
+
+                  <h3 class="text-white mb-3 fw-bold">
+                    {{ post.title }}
+                  </h3>
+
+                  <p class="mb-4 text-neutral-400">
+                    {{ post.excerpt }}
+                  </p>
+
+                  <div class="d-flex justify-content-between align-items-center">
+
+                    <div class="d-flex align-items-center gap-2">
+
+                      <div class="position-relative">
+                        <img
+                          [src]="post.author.avatar"
+                          class="rounded-circle author-img"
+                        />
+                        <div class="position-absolute orange-circle rounded-circle p-0"></div>
+                      </div>
+
+                      <div>
+                        <span class="d-block text-white">
+                          {{ post.author.name }}
+                        </span>
+                        <span class="text-neutral-500 font-12">
+                          {{ post.date }}
+                        </span>
+                      </div>
+
+                    </div>
+
+                    <span
+                      class="read-link d-flex justify-content-center align-items-center gap-2 text-decoration-none text-orange-500 fw-semibold"
+                    >
+                      اقرأ المقال
+                      <i class="fa-solid fa-arrow-left"></i>
+                    </span>
+
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+          </a>
+
+        </article>
+
+      
+    
+    
+    
+    
+    } }
+    @empty {
+
+        <div class="text-center text-neutral-400 py-5">
+          لا توجد مقالات مميزة حالياً
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<section class="home-classification-section">
+  <div class="container position-relative d-flex align-items-center flex-column overflow-hidden">
+
+    <div class="py-2 px-3 section-label text-white rounded-pill mb-3">
+      <span>التصنيفات</span>
+    </div>
+
+    <div class="mb-5 text-center">
+      <h2 class="text-white">استكشف حسب الموضوع</h2>
+      <p class="mt-3 mb-0 text-neutral-400">
+        اعثر على محتوى مصمم حسب اهتماماتك
+      </p>
+    </div>
+
+    <div class="row w-100 gy-4">
+
+      <!-- تصوير طبيعي -->
+  <!-- تصوير طبيعي -->
+<div class="col-3">
+  <div class="inner-col-3">
+    <a
+      class="text-decoration-none"
+      [routerLink]="['/blog']"
+      [queryParams]="{ category: 'اضائه' }"
+    >
+      <div class="p-4 clasi-card position-relative z-1 d-flex">
+
+        <div>
+          <div class="mb-3 icon-clasi-card d-flex align-items-center justify-content-center">
+            <i class="fa-solid fa-mountain text-orange-500 "></i>
+          </div>
+
+          <h3 class="mb-1 text-white fw-bold">
+           اضائه
+          </h3>
+
+          <p class="m-0 text-neutral-500 font-14">
+            3 مقالات
+          </p>
+        </div>
+
+        <div class="align-self-center me-auto text-white aaa">
+          <i class="fa-solid fa-angle-left pt-1"></i>
+        </div>
+
+      </div>
+    </a>
+  </div>
+</div>
+
+      <!-- تصوير بورتريه -->
+      <div class="col-3">
+        <div class="inner-col-3">
+          <a
+            class="text-decoration-none"
+            [routerLink]="['/blog']"
+            [queryParams]="{ category: 'بورتريه' }"
+          >
+            <div class="p-4 clasi-card position-relative z-1 d-flex">
+
+             <div> 
+              <div class="mb-3 icon-clasi-card d-flex align-items-center justify-content-center">
+                <i class="fa-solid fa-user text-orange-500 "></i>
+              </div>
+
+              <h3 class="mb-1 text-white fw-bold">
+                 بورتريه
+              </h3>
+
+              <p class="m-0 text-neutral-500 font-14">
+                3 مقالات
+              </p>
+            </div>
+<div class="align-self-center me-auto text-white aaa">
+<i class="fa-solid fa-angle-left pt-1"></i>
+</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+
+    <!-- تصوير الشوارع -->
+<div class="col-3">
+  <div class="inner-col-3">
+    <a
+      class="text-decoration-none"
+      [routerLink]="['/blog']"
+      [queryParams]="{ category: 'مناظر طبيعيه' }"
+    >
+      <div class="p-4 clasi-card position-relative z-1 d-flex">
+
+        <div>
+          <div class="mb-3 icon-clasi-card d-flex align-items-center justify-content-center">
+            <i class="fa-solid fa-city text-orange-500 "></i>
+          </div>
+
+          <h3 class="mb-1 text-white fw-bold">
+           مناظر طبيعيه
+          </h3>
+
+          <p class="m-0 text-neutral-500 font-14">
+            2 مقالات
+          </p>
+        </div>
+
+        <div class="align-self-center me-auto text-white aaa">
+          <i class="fa-solid fa-angle-left pt-1"></i>
+        </div>
+
+      </div>
+    </a>
+  </div>
+</div>
+
+
+
+<div class="col-3">
+  <div class="inner-col-3">
+    <a
+      class="text-decoration-none"
+      [routerLink]="['/blog']"
+      [queryParams]="{ category: 'تقنيات' }"
+    >
+      <div class="p-4 clasi-card position-relative z-1 d-flex">
+
+        <div>
+          <div class="mb-3 icon-clasi-card d-flex align-items-center justify-content-center">
+            <i class="fa-solid fa-camera text-orange-500 "></i>
+          </div>
+
+          <h3 class="mb-1 text-white fw-bold">
+تقنيات
+          </h3>
+
+          <p class="m-0 text-neutral-500 font-14">
+            5 مقالات
+          </p>
+        </div>
+
+        <div class="align-self-center me-auto text-white aaa">
+          <i class="fa-solid fa-angle-left pt-1"></i>
+        </div>
+
+
+
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="col-3">
+  <div class="inner-col-3">
+    <a
+      class="text-decoration-none"
+      [routerLink]="['/blog']"
+      [queryParams]="{ category: 'معدات' }"
+    >
+      <div class="p-4 clasi-card position-relative z-1 d-flex">
+
+        <div>
+          <div class="mb-3 icon-clasi-card d-flex align-items-center justify-content-center">
+            <i class="fa-solid fa-city text-orange-500 "></i>
+          </div>
+
+          <h3 class="mb-1 text-white fw-bold">
+             معدات
+          </h3>
+
+          <p class="m-0 text-neutral-500 font-14">
+            3 مقالات
+          </p>
+        </div>
+
+        <div class="align-self-center me-auto text-white aaa">
+          <i class="fa-solid fa-angle-left pt-1"></i>
+        </div>
+
+      </div>
+    </a>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+      
+<section class="home-latest-section">
+  <div class="container">
+
+    <div class="d-flex justify-content-between align-items-end mb-5">
+      <div>
+        <div class="py-2 px-3 latest text-white rounded-pill mb-3">
+          <span>الأحدث</span>
+        </div>
+        <h2 class="text-white">أحدث المقالات</h2>
+        <p class="mt-3 mb-0 text-neutral-400 fs-5">محتوى جديد طازج من المطبعة</p>
+      </div>
+
+      <a
+        class="text-decoration-none text-white View-all-articles fw-semibold d-flex gap-2 justify-content-center align-items-center"
+        routerLink="/blog"
+      >
+        عرض جميع المقالات
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+    </div>
+
+      <div class="row">
+
+
+      @for (post of latestpost; track $index) {
+         
+        <div class="col-lg-4 col-md-6 col-12 mb-4">
+          <article class="overflow-hidden">
+
+            <a class="text-decoration-none" routerLink="/blog">
+
+              <div class="position-relative overflow-hidden">
+                <img class="w-100 h-100 object-fit-cover" [src]="post.image" [alt]="post.title" />
+                <div class="position-absolute latest-article-span rounded-pill">
+                  <span class="fw-semibold text-white">{{ post.category }}</span>
+                </div>
+              </div>
+
+              <div class="p-4 tototo">
+
+                <div class="text-neutral-500 d-flex gap-2 mb-2 font-14 align-items-center ">
+                  <span class="d-flex gap-1 justify-content-center align-items-center">
+                    <i class="fa-regular fa-clock"></i> {{ post.readTime }}
+                  </span>
+                  <span class="circle-gray rounded-circle"></span>
+                  <span>{{ post.date }}</span>
+                </div>
+
+                <h3 class="text-white fw-bold font-20 ">{{ post.title }}</h3>
+                <p class="text-neutral-400 font-14 ">{{ post.excerpt }}</p>
+
+                <div class="auther-article pt-3   d-flex justify-content-between align-items-center ">
+                  <div class="d-flex gap-2 align-items-center ">
+                    <img class="auther-article-img" [src]="post.author.avatar" alt="" />
+                    <div>
+                      <p class="text-white fw-medium font-14 m-0">{{ post.author.name }}</p>
+                      <p class="text-neutral-500 font-12 m-0 ">{{ post.author.role }}</p>
+                    </div>
+                  </div>
+
+                  <div class="rounded-circle d-flex justify-content-center align-items-center text-orange-500">
+                    <i class="fa-solid fa-angle-left"></i>
+                  </div>
+                </div>
+  
+              </div>
+</a>
+  </article>
+  </div>
+    }
+    
+</div>
+
+  </div>
+</section>
+
+
+
+
+<section class="home-Subscribe-section">
+  <div class="container">
+    <div class="Subscribe-card text-center">
+      <div class="mail-card mb-4 d-flex justify-content-center align-items-center text-white">
+        <i class="fa-regular fa-envelope"></i>
+      </div>
+      <h2 class="text-white mb-3 fw-bold">
+        اشترك في <span class="gradient-text">نشرتنا الإخبارية</span>
+      </h2>
+      <p class="text-neutral-400 mb-4">
+        احصل على نصائح التصوير الحصرية ودروس جديدة مباشرة في بريدك الإلكتروني
+      </p>
+      
+      <!-- Subscription Form -->
+      <form class="d-flex gap-2 justify-content-center mb-4" >
+        <input
+          type="email"
+          class="form-control"
+          placeholder="أدخل بريدك الإلكتروني"
+          aria-label="email"
+          name="email"
+          required
+        />
+        <button
+          type="submit"
+          class="Subscribe-now fw-semibold text-white border-0"
+        >
+          اشترك الآن
+        </button>
+      </form>
+
+      <!-- Subscribers Info -->
+      <div class="d-flex gap-4 justify-content-center text-neutral-500">
+        <div class="d-flex gap-2">
+          <div>
+            <img
+              class="auther-article-img"
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face"
+              alt=""
+            />
+            <img
+              class="auther-article-img"
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=32&h=32&fit=crop&crop=face"
+              alt=""
+            />
+            <img
+              class="auther-article-img"
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face"
+              alt=""
+            />
+          </div>
+          <span class="text-gray">
+            انضم لـ <span class="text-white">+10,000</span> مصور
+          </span>
+        </div>
+        <span>.</span>
+        <span>بدون إزعاج</span>
+        <span>.</span>
+        <span>إلغاء الاشتراك في أي وقت</span>
+      </div>
+    </div>
+  </div>
+</section>

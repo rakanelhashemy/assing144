@@ -1,0 +1,255 @@
+<section class="blogs-page">
+  <div class="blog-hero-section position-relative">
+    <div class="container d-flex align-items-center flex-column overflow-hidden">
+      <div class="position-absolute"></div>
+      <div class="position-relative text-center">
+        <div class="py-2 px-3 mb-4 section-label text-white rounded-pill">
+          <span>
+            <i class="fa-regular fa-newspaper"></i> مدونتنا
+          </span>
+        </div>
+        <h1 class="text-white mb-4 fw-bold">
+          استكشف <span class="gradient-text">مقالاتنا</span><br />
+        </h1>
+        <p class="text-neutral-400 font-20 m-0">
+          اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="blogs-page pt-3 pb-2">
+  <div class="controll   py-2  z-3 ">
+<div class="d-flex justify-content-between container">
+  <div class="search-bar position-relative"> 
+    <input type="text" placeholder="ابحث في المقالات ..."  [(ngModel)]="searchBar"  (ngModelChange)="filterpostfunc(selectedcaty)">
+  <i class="fa fa-search position-absolute" aria-hidden="true"></i>
+
+</div>
+
+<div class="buttons">
+
+  <button class="butnn" [class.rrrrr]="iscatyall" (click)="filterpostfunc('الكل')">
+    الكل
+  </button>
+
+  <button class="butnn" (click)="filterpostfunc('إضاءة')">
+    إضاءة
+  </button>
+
+  <button class="butnn" (click)="filterpostfunc('بورتريه')">
+    بورتريه
+  </button>
+
+  <button class="butnn" (click)="filterpostfunc('مناظر طبيعية')">
+    مناظر طبيعية
+  </button>
+
+  <button class="butnn" (click)="filterpostfunc('تقنيات')">
+    تقنيات
+  </button>
+
+  <button class="butnn" (click)="filterpostfunc('معدات')">
+    معدات
+  </button>
+
+</div>  
+</div>
+    </div>
+
+    <div class="container">
+  
+
+    <div class="row py-2">
+<div class="py-3 d-flex justify-content-between">
+  <h6>عرض <span class="text-white">28</span> مقالات</h6>
+  <div class="icons-flexcs">
+     <button class=" btngridornote" [class.gridactive] ="isflex" (click)="isflex=true"><i class="fa-solid fa-grip"></i></button>
+     <button class=" btngridornote" [class.gridactive] ="!isflex" (click)="isflex=false"><i class="fa-solid fa-bars"></i></button>
+     @if (selectedcaty!="الكل" || !isflex ||searchBar!="") {
+      <button class="btn text-white" (click)="cleariput()"> مسح الفلاتر x</button>
+     }
+  </div>
+  
+</div>
+
+@for (post of paginatedPostsarray; track post.id) {
+@if (isflex)
+ {     <div class="col-lg-4 col-md-6 col-12 mb-4 ">
+          <article class="overflow-hidden ">
+
+            <a class="text-decoration-none" routerLink="/blog">
+
+              <div class="position-relative overflow-hidden">
+                <img class="w-100 h-100 object-fit-cover" [src]="post.image" [alt]="post.title" />
+                <div class="position-absolute latest-article-span rounded-pill">
+                  <span class="fw-semibold text-white">{{ post.category }}</span>
+                </div>
+              </div>
+
+              <div class="p-4 tototo">
+
+                <div class="text-neutral-500 d-flex gap-2 mb-2 font-14 align-items-center ">
+                  <span class="d-flex gap-1 justify-content-center align-items-center">
+                    <i class="fa-regular fa-clock"></i> {{ post.readTime }}
+                  </span>
+                  <span class="circle-gray rounded-circle"></span>
+                  <span>{{ post.date }}</span>
+                </div>
+
+                <h3 class="text-white fw-bold font-20 ">{{ post.title }}</h3>
+                <p class="text-neutral-400 font-14 ">{{ post.excerpt }}</p>
+
+                <div class="auther-article pt-3   d-flex justify-content-between align-items-center ">
+                  <div class="d-flex gap-2 align-items-center ">
+                    <img class="auther-article-img" [src]="post.author.avatar" alt="" />
+                    <div>
+                      <p class="text-white fw-medium font-14 m-0">{{ post.author.name }}</p>
+                      <p class="text-neutral-500 font-12 m-0 ">{{ post.author.role }}</p>
+                    </div>
+                  </div>
+
+                  <div class="rounded-circle d-flex justify-content-center align-items-center text-orange-500">
+                    <i class="fa-solid fa-angle-left"></i>
+                  </div>
+                </div>
+  
+              </div>
+</a>
+  </article>
+  </div>
+}
+       @else {
+         <article class="overflow-hidden">
+
+          <a
+            class="text-decoration-none"
+          routerLink="/blog"
+          >
+
+            <div class="row">
+
+              <div class="col-lg-6 p-0 overflow-hidden">
+                <div class="position-relative w-100 h-100">
+                  <div class="position-absolute distinctive-span rounded-pill ">
+                    <span class="text-white fw-semibold d-flex gap-1 justify-content-center align-items-center">
+                      <i class="fa-solid fa-star"></i> مميز
+                    </span>
+                  </div>
+
+                  <img
+                    class=" w-100 h-100 object-fit-cover"
+                    [src]="post.image"
+                    [alt]="post.title"
+                  />
+                </div>
+              </div>
+
+              <div class="col-lg-6 p-0">
+                <div class="adasa-card">
+
+                  <div class="d-flex gap-3 mb-3">
+                    <span class="badge fw-semibold rounded-pill">
+                      {{ post.category }}
+                    </span>
+
+                    <span class="d-flex gap-1 justify-content-center align-items-center text-neutral-500">
+                      <i class="fa-regular fa-clock"></i>
+                      {{ post.readTime }}
+                    </span>
+                  </div>
+
+                  <h3 class="text-white mb-3 fw-bold">
+                    {{ post.title }}
+                  </h3>
+
+                  <p class="mb-4 text-neutral-400">
+                    {{ post.excerpt }}
+                  </p>
+
+                  <div class="d-flex justify-content-between align-items-center">
+
+                    <div class="d-flex align-items-center gap-2">
+
+                      <div class="position-relative">
+                        <img
+                          [src]="post.author.avatar"
+                          class="rounded-circle author-img"
+                        />
+                        <div class="position-absolute orange-circle rounded-circle p-0"></div>
+                      </div>
+
+                      <div>
+                        <span class="d-block text-white">
+                          {{ post.author.name }}
+                        </span>
+                        <span class="text-neutral-500 font-12">
+                          {{ post.date }}
+                        </span>
+                      </div>
+
+                    </div>
+
+                    <span
+                      class="read-link d-flex justify-content-center align-items-center gap-2 text-decoration-none text-orange-500 fw-semibold"
+                    >
+                      اقرأ المقال
+                      <i class="fa-solid fa-arrow-left"></i>
+                    </span>
+
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+          </a>
+
+        </article>
+       }  
+   
+    }
+
+@if (pagtotal>1) 
+{    <nav class="custom-pagination d-flex flex-column align-items-center">
+  
+  <ul class="pagination mb-2">
+
+    <li class="page-item">
+      <button class="page-link nav-btn"  (click)="goToPage(currentpage-1)">
+    <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </li>
+@for (page of pages; track page) {
+ 
+    <li class="page-item" >
+      <button 
+        class="page-link page-number"
+        [class.active]="currentpage === page"
+        (click)="goToPage(page)">
+        {{ page }}
+      </button>
+    </li>
+  }
+    <!-- Next -->
+    <li class="page-item">
+      <button class="page-link nav-btn " (click)="goToPage(currentpage+1)">
+             <i class="fa-solid fa-chevron-left"></i>
+      </button>
+    </li>
+
+  </ul>
+
+  <p class="text-muted small">صفحة {{ currentpage }} من {{ pagtotal }}</p>
+
+</nav>}
+
+
+</div>
+
+
+</div>
+</section>
